@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1e293b" />
+  <meta name="description" content="Тренажёр памяти — браузерная PWA-игра для развития визуальной памяти и концентрации." />
+  <title>Memory Trainer — Тренажёр памяти</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🧠</span>
+        <div>
+          <h1>Memory Trainer</h1>
+          <p class="subtitle">Тренажёр визуальной памяти</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <label for="difficulty" class="sr-only">Уровень сложности</label>
+        <select id="difficulty" class="select-control" aria-label="Уровень сложности">
+          <option value="easy">Лёгкий (4×3)</option>
+          <option value="medium" selected>Средний (4×4)</option>
+          <option value="hard">Сложный (5×4)</option>
+        </select>
+        <button id="restart-btn" class="btn btn-primary" type="button">Новая игра</button>
+      </div>
+    </header>
+
+    <main class="game-container">
+      <section class="stats-bar" aria-label="Статистика текущей партии">
+        <div class="stat-card">
+          <span class="stat-label">Ходы</span>
+          <strong id="moves-count" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Время</span>
+          <strong id="timer-display" class="stat-value">00:00</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Найдено пар</span>
+          <strong id="matches-count" class="stat-value">0 / 8</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Рекорд</span>
+          <strong id="best-score" class="stat-value">—</strong>
+        </div>
+      </section>
+
+      <section class="board-wrapper" aria-label="Игровое поле">
+        <div id="game-board" class="game-board grid-medium" role="grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>Нажимай на карточки и находи одинаковые пары. Работает офлайн как PWA.</p>
+    </footer>
+  </div>
+
+  <!-- Модальное окно победы -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+    <div class="modal-card">
+      <div class="modal-emoji" aria-hidden="true">🎉</div>
+      <h2 id="win-title">Отличный результат!</h2>
+      <p id="win-summary" class="modal-text">Ты собрал(а) все пары.</p>
+      <button id="play-again-btn" class="btn btn-primary btn-full" type="button">Сыграть ещё раз</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
