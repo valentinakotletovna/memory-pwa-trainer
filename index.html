@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#1e293b" />
-  <meta name="description" content="Тренажёр памяти — браузерная PWA-игра для развития визуальной памяти и концентрации." />
-  <title>Memory Trainer — Тренажёр памяти</title>
+  <meta name="description" content="Тренажёр памяти — PWA-приложение с тремя мини-играми для развития визуальной и рабочей памяти." />
+  <title>Memory Trainer — 3 мини-игры для памяти</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
@@ -18,58 +18,145 @@
         <span class="brand-icon" aria-hidden="true">🧠</span>
         <div>
           <h1>Memory Trainer</h1>
-          <p class="subtitle">Тренажёр визуальной памяти</p>
+          <p class="subtitle">Тренажёр памяти: 3 мини-игры</p>
         </div>
       </div>
 
-      <div class="controls">
-        <label for="difficulty" class="sr-only">Уровень сложности</label>
-        <select id="difficulty" class="select-control" aria-label="Уровень сложности">
-          <option value="easy">Лёгкий (4×3)</option>
-          <option value="medium" selected>Средний (4×4)</option>
-          <option value="hard">Сложный (5×4)</option>
-        </select>
-        <button id="restart-btn" class="btn btn-primary" type="button">Новая игра</button>
-      </div>
+      <nav class="tabs" aria-label="Выбор мини-игры">
+        <button class="tab-btn active" type="button" data-tab="pairs">🃏 Найди пары</button>
+        <button class="tab-btn" type="button" data-tab="matrix">🔲 Матрица</button>
+        <button class="tab-btn" type="button" data-tab="sequence">✨ Цепочка</button>
+      </nav>
     </header>
 
-    <main class="game-container">
-      <section class="stats-bar" aria-label="Статистика текущей партии">
-        <div class="stat-card">
-          <span class="stat-label">Ходы</span>
-          <strong id="moves-count" class="stat-value">0</strong>
+    <main>
+      <!-- ИГРА 1: НАЙДИ ПАРЫ -->
+      <section id="panel-pairs" class="game-panel active" aria-label="Мини-игра Найди пары">
+        <div class="panel-toolbar">
+          <div class="toolbar-info">
+            <h2>Найди пары</h2>
+            <p>Открывай по две карточки и запоминай их расположение.</p>
+          </div>
+          <div class="controls">
+            <label for="difficulty" class="sr-only">Сложность</label>
+            <select id="difficulty" class="select-control">
+              <option value="easy">4×3 (6 пар)</option>
+              <option value="medium" selected>4×4 (8 пар)</option>
+              <option value="hard">5×4 (10 пар)</option>
+            </select>
+            <button id="restart-pairs-btn" class="btn btn-primary" type="button">Заново</button>
+          </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-label">Время</span>
-          <strong id="timer-display" class="stat-value">00:00</strong>
+
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-label">Ходы</span>
+            <strong id="moves-count" class="stat-value">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Время</span>
+            <strong id="timer-display" class="stat-value">00:00</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Пары</span>
+            <strong id="matches-count" class="stat-value">0 / 8</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Рекорд</span>
+            <strong id="best-pairs" class="stat-value">—</strong>
+          </div>
         </div>
-        <div class="stat-card">
-          <span class="stat-label">Найдено пар</span>
-          <strong id="matches-count" class="stat-value">0 / 8</strong>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Рекорд</span>
-          <strong id="best-score" class="stat-value">—</strong>
+
+        <div class="board-wrapper">
+          <div id="game-board" class="game-board grid-medium"></div>
         </div>
       </section>
 
-      <section class="board-wrapper" aria-label="Игровое поле">
-        <div id="game-board" class="game-board grid-medium" role="grid"></div>
+      <!-- ИГРА 2: МАТРИЦА ПАМЯТИ -->
+      <section id="panel-matrix" class="game-panel" aria-label="Мини-игра Матрица памяти">
+        <div class="panel-toolbar">
+          <div class="toolbar-info">
+            <h2>Матрица памяти</h2>
+            <p id="matrix-hint">Нажми «Старт» и запомни подсвеченные клетки.</p>
+          </div>
+          <div class="controls">
+            <button id="start-matrix-btn" class="btn btn-primary" type="button">Старт</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-label">Уровень</span>
+            <strong id="matrix-level" class="stat-value">1</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Клеток</span>
+            <strong id="matrix-targets" class="stat-value">4</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Ошибки</span>
+            <strong id="matrix-mistakes" class="stat-value">0 / 3</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Рекорд</span>
+            <strong id="best-matrix" class="stat-value">—</strong>
+          </div>
+        </div>
+
+        <div class="board-wrapper">
+          <div id="matrix-board" class="matrix-board"></div>
+        </div>
+      </section>
+
+      <!-- ИГРА 3: ЦЕПОЧКА СИГНАЛОВ -->
+      <section id="panel-sequence" class="game-panel" aria-label="Мини-игра Цепочка сигналов">
+        <div class="panel-toolbar">
+          <div class="toolbar-info">
+            <h2>Цепочка сигналов</h2>
+            <p id="seq-hint">Запоминай порядок вспышек и повторяй его без ошибок.</p>
+          </div>
+          <div class="controls">
+            <button id="start-seq-btn" class="btn btn-primary" type="button">Старт</button>
+          </div>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat-card">
+            <span class="stat-label">Раунд</span>
+            <strong id="seq-round" class="stat-value">1</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Длина</span>
+            <strong id="seq-length" class="stat-value">1</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Статус</span>
+            <strong id="seq-status" class="stat-value">Готов</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Рекорд</span>
+            <strong id="best-seq" class="stat-value">—</strong>
+          </div>
+        </div>
+
+        <div class="board-wrapper">
+          <div id="seq-board" class="seq-board"></div>
+        </div>
       </section>
     </main>
 
     <footer class="app-footer">
-      <p>Нажимай на карточки и находи одинаковые пары. Работает офлайн как PWA.</p>
+      <p>Выбирай любую из 3 тренировок сверху. Прогресс сохраняется автоматически.</p>
     </footer>
   </div>
 
-  <!-- Модальное окно победы -->
-  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="win-title">
+  <!-- Общее модальное окно результата -->
+  <div id="result-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="result-title">
     <div class="modal-card">
-      <div class="modal-emoji" aria-hidden="true">🎉</div>
-      <h2 id="win-title">Отличный результат!</h2>
-      <p id="win-summary" class="modal-text">Ты собрал(а) все пары.</p>
-      <button id="play-again-btn" class="btn btn-primary btn-full" type="button">Сыграть ещё раз</button>
+      <div id="result-emoji" class="modal-emoji" aria-hidden="true">🎉</div>
+      <h2 id="result-title">Отличный результат!</h2>
+      <p id="result-summary" class="modal-text"></p>
+      <button id="modal-action-btn" class="btn btn-primary btn-full" type="button">Сыграть ещё раз</button>
     </div>
   </div>
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = "memory-trainer-v1";
+const CACHE_NAME = "memory-trainer-v2";
 const ASSETS = [
   "./",
   "./index.html",
